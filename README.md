@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📍 Local Events Finder
 
 A full-stack web application for discovering, creating, and joining local events.  
@@ -381,3 +382,7 @@ proxy: { '/api': { target: 'http://localhost:5001' } }
 | Alice Johnson | alice@example.com | password123 |
 | Bob Smith | bob@example.com | password123 |
 | Sara Williams | sara@example.com | password123 |
+=======
+# localeventfinder
+adding and joining events for free if your interested.
+>>>>>>> e98ebd078ac72061fb7846d106782b0743f74b3b
