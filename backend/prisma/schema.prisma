@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  password     String
+  createdAt    DateTime     @default(now()) @map("created_at")
+  events       Event[]      @relation("EventCreator")
+  attendances  Attendance[]
+
+  @@map("users")
+}
+
+model Event {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String
+  location    String
+  date        DateTime
+  time        String
+  category    String
+  creatorId   Int          @map("creator_id")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  creator     User         @relation("EventCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  attendances Attendance[]
+
+  @@map("events")
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  eventId   Int      @map("event_id")
+  joinedAt  DateTime @default(now()) @map("joined_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@map("attendances")
+}
